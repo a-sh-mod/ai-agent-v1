@@ -1,9 +1,13 @@
 import sqlite3
+import os
 from datetime import timedelta
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
+
 DB_PATH = "agent.db"
+DB_PATH = os.environ.get("DB_PATH", "agent.db")
+
 TZ = ZoneInfo("Australia/Sydney")  # used for "today" boundaries
 
 
