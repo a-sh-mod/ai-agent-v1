@@ -115,49 +115,6 @@ def reschedule_task(task_id: int, scheduled_for: str) -> bool:
 
 # ---------- Date-aware views ----------
 
-def list_open_grouped():
-    """
-    Returns (overdue, today, future) open tasks, grouped by scheduled_for relative to today.
-    Each item is (id, title, notes, scheduled_for)
-    """
-    t = today_str()
-    with _conn() as conn:
-        cur = conn.cursor()
-
-        cur.execute(
-            """
-            SELECT id, title, notes, scheduled_for
-            FROM tasks
-            WHERE status='open' AND scheduled_for < ?
-            ORDER BY scheduled_for ASC, id ASC
-            """,
-            (t,),
-        )
-        overdue = cur.fetchall()
-
-        cur.execute(
-            """
-            SELECT id, title, notes, scheduled_for
-            FROM tasks
-            WHERE status='open' AND scheduled_for = ?
-            ORDER BY id ASC
-            """,
-            (t,),
-        )
-        today = cur.fetchall()
-
-        cur.execute(
-            """
-            SELECT id, title, notes, scheduled_for
-            FROM tasks
-            WHERE status='open' AND scheduled_for > ?
-            ORDER BY scheduled_for ASC, id ASC
-            """,
-            (t,),
-        )
-        future = cur.fetchall()
-
-    return overdue, today, future
 
 
 # ---------- Progress / summary ----------
